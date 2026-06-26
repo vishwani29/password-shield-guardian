@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SecurityTipsRouteImport } from './routes/security-tips'
 import { Route as GeneratorRouteImport } from './routes/generator'
 import { Route as FeaturesRouteImport } from './routes/features'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as CheckerRouteImport } from './routes/checker'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -29,6 +30,11 @@ const GeneratorRoute = GeneratorRouteImport.update({
 const FeaturesRoute = FeaturesRouteImport.update({
   id: '/features',
   path: '/features',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckerRoute = CheckerRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/checker': typeof CheckerRoute
+  '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
   '/generator': typeof GeneratorRoute
   '/security-tips': typeof SecurityTipsRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/checker': typeof CheckerRoute
+  '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
   '/generator': typeof GeneratorRoute
   '/security-tips': typeof SecurityTipsRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/checker': typeof CheckerRoute
+  '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
   '/generator': typeof GeneratorRoute
   '/security-tips': typeof SecurityTipsRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/checker'
+    | '/faq'
     | '/features'
     | '/generator'
     | '/security-tips'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/checker'
+    | '/faq'
     | '/features'
     | '/generator'
     | '/security-tips'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/checker'
+    | '/faq'
     | '/features'
     | '/generator'
     | '/security-tips'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   CheckerRoute: typeof CheckerRoute
+  FaqRoute: typeof FaqRoute
   FeaturesRoute: typeof FeaturesRoute
   GeneratorRoute: typeof GeneratorRoute
   SecurityTipsRoute: typeof SecurityTipsRoute
@@ -129,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/features'
       fullPath: '/features'
       preLoaderRoute: typeof FeaturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checker': {
@@ -159,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   CheckerRoute: CheckerRoute,
+  FaqRoute: FaqRoute,
   FeaturesRoute: FeaturesRoute,
   GeneratorRoute: GeneratorRoute,
   SecurityTipsRoute: SecurityTipsRoute,
