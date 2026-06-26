@@ -9,11 +9,17 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SecurityTipsRouteImport } from './routes/security-tips'
 import { Route as GeneratorRouteImport } from './routes/generator'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as CheckerRouteImport } from './routes/checker'
 import { Route as IndexRouteImport } from './routes/index'
 
+const SecurityTipsRoute = SecurityTipsRouteImport.update({
+  id: '/security-tips',
+  path: '/security-tips',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GeneratorRoute = GeneratorRouteImport.update({
   id: '/generator',
   path: '/generator',
@@ -40,12 +46,14 @@ export interface FileRoutesByFullPath {
   '/checker': typeof CheckerRoute
   '/features': typeof FeaturesRoute
   '/generator': typeof GeneratorRoute
+  '/security-tips': typeof SecurityTipsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/checker': typeof CheckerRoute
   '/features': typeof FeaturesRoute
   '/generator': typeof GeneratorRoute
+  '/security-tips': typeof SecurityTipsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,20 @@ export interface FileRoutesById {
   '/checker': typeof CheckerRoute
   '/features': typeof FeaturesRoute
   '/generator': typeof GeneratorRoute
+  '/security-tips': typeof SecurityTipsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/checker' | '/features' | '/generator'
+  fullPaths: '/' | '/checker' | '/features' | '/generator' | '/security-tips'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/checker' | '/features' | '/generator'
-  id: '__root__' | '/' | '/checker' | '/features' | '/generator'
+  to: '/' | '/checker' | '/features' | '/generator' | '/security-tips'
+  id:
+    | '__root__'
+    | '/'
+    | '/checker'
+    | '/features'
+    | '/generator'
+    | '/security-tips'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,10 +82,18 @@ export interface RootRouteChildren {
   CheckerRoute: typeof CheckerRoute
   FeaturesRoute: typeof FeaturesRoute
   GeneratorRoute: typeof GeneratorRoute
+  SecurityTipsRoute: typeof SecurityTipsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/security-tips': {
+      id: '/security-tips'
+      path: '/security-tips'
+      fullPath: '/security-tips'
+      preLoaderRoute: typeof SecurityTipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/generator': {
       id: '/generator'
       path: '/generator'
@@ -107,6 +130,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckerRoute: CheckerRoute,
   FeaturesRoute: FeaturesRoute,
   GeneratorRoute: GeneratorRoute,
+  SecurityTipsRoute: SecurityTipsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
