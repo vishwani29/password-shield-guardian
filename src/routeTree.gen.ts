@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as GeneratorRouteImport } from './routes/generator'
+import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as CheckerRouteImport } from './routes/checker'
 import { Route as IndexRouteImport } from './routes/index'
 
 const GeneratorRoute = GeneratorRouteImport.update({
   id: '/generator',
   path: '/generator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeaturesRoute = FeaturesRouteImport.update({
+  id: '/features',
+  path: '/features',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckerRoute = CheckerRouteImport.update({
@@ -32,30 +38,34 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/checker': typeof CheckerRoute
+  '/features': typeof FeaturesRoute
   '/generator': typeof GeneratorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/checker': typeof CheckerRoute
+  '/features': typeof FeaturesRoute
   '/generator': typeof GeneratorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/checker': typeof CheckerRoute
+  '/features': typeof FeaturesRoute
   '/generator': typeof GeneratorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/checker' | '/generator'
+  fullPaths: '/' | '/checker' | '/features' | '/generator'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/checker' | '/generator'
-  id: '__root__' | '/' | '/checker' | '/generator'
+  to: '/' | '/checker' | '/features' | '/generator'
+  id: '__root__' | '/' | '/checker' | '/features' | '/generator'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CheckerRoute: typeof CheckerRoute
+  FeaturesRoute: typeof FeaturesRoute
   GeneratorRoute: typeof GeneratorRoute
 }
 
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/generator'
       fullPath: '/generator'
       preLoaderRoute: typeof GeneratorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/features': {
+      id: '/features'
+      path: '/features'
+      fullPath: '/features'
+      preLoaderRoute: typeof FeaturesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checker': {
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CheckerRoute: CheckerRoute,
+  FeaturesRoute: FeaturesRoute,
   GeneratorRoute: GeneratorRoute,
 }
 export const routeTree = rootRouteImport
