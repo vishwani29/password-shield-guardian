@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SecurityTipsRouteImport } from './routes/security-tips'
 import { Route as GeneratorRouteImport } from './routes/generator'
 import { Route as FeaturesRouteImport } from './routes/features'
@@ -18,6 +19,11 @@ import { Route as CheckerRouteImport } from './routes/checker'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SecurityTipsRoute = SecurityTipsRouteImport.update({
   id: '/security-tips',
   path: '/security-tips',
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/features': typeof FeaturesRoute
   '/generator': typeof GeneratorRoute
   '/security-tips': typeof SecurityTipsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/features': typeof FeaturesRoute
   '/generator': typeof GeneratorRoute
   '/security-tips': typeof SecurityTipsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +97,7 @@ export interface FileRoutesById {
   '/features': typeof FeaturesRoute
   '/generator': typeof GeneratorRoute
   '/security-tips': typeof SecurityTipsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +110,7 @@ export interface FileRouteTypes {
     | '/features'
     | '/generator'
     | '/security-tips'
+    | '/sitemap.xml'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/features'
     | '/generator'
     | '/security-tips'
+    | '/sitemap.xml'
   id:
     | '__root__'
     | '/'
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/features'
     | '/generator'
     | '/security-tips'
+    | '/sitemap.xml'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,10 +144,18 @@ export interface RootRouteChildren {
   FeaturesRoute: typeof FeaturesRoute
   GeneratorRoute: typeof GeneratorRoute
   SecurityTipsRoute: typeof SecurityTipsRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/security-tips': {
       id: '/security-tips'
       path: '/security-tips'
@@ -204,6 +224,7 @@ const rootRouteChildren: RootRouteChildren = {
   FeaturesRoute: FeaturesRoute,
   GeneratorRoute: GeneratorRoute,
   SecurityTipsRoute: SecurityTipsRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
