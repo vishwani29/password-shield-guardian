@@ -9,9 +9,15 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as GeneratorRouteImport } from './routes/generator'
 import { Route as CheckerRouteImport } from './routes/checker'
 import { Route as IndexRouteImport } from './routes/index'
 
+const GeneratorRoute = GeneratorRouteImport.update({
+  id: '/generator',
+  path: '/generator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CheckerRoute = CheckerRouteImport.update({
   id: '/checker',
   path: '/checker',
@@ -26,31 +32,42 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/checker': typeof CheckerRoute
+  '/generator': typeof GeneratorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/checker': typeof CheckerRoute
+  '/generator': typeof GeneratorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/checker': typeof CheckerRoute
+  '/generator': typeof GeneratorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/checker'
+  fullPaths: '/' | '/checker' | '/generator'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/checker'
-  id: '__root__' | '/' | '/checker'
+  to: '/' | '/checker' | '/generator'
+  id: '__root__' | '/' | '/checker' | '/generator'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CheckerRoute: typeof CheckerRoute
+  GeneratorRoute: typeof GeneratorRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/generator': {
+      id: '/generator'
+      path: '/generator'
+      fullPath: '/generator'
+      preLoaderRoute: typeof GeneratorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/checker': {
       id: '/checker'
       path: '/checker'
@@ -71,6 +88,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CheckerRoute: CheckerRoute,
+  GeneratorRoute: GeneratorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
