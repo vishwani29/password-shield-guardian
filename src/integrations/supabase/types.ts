@@ -14,13 +14,41 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      password_check_stats: {
+        Row: {
+          check_time: string
+          id: string
+          password_length: number
+          strength_category: string
+        }
+        Insert: {
+          check_time?: string
+          id?: string
+          password_length: number
+          strength_category: string
+        }
+        Update: {
+          check_time?: string
+          id?: string
+          password_length?: number
+          strength_category?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_password_check_stats: {
+        Args: never
+        Returns: {
+          medium_count: number
+          strong_count: number
+          total_checks: number
+          weak_count: number
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
