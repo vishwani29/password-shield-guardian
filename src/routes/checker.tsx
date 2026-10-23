@@ -1,7 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Eye, EyeOff, Copy, Trash2, KeyRound, Check, ShieldCheck, Hash, Clock, Lock } from "lucide-react";
+import { toast } from "sonner";
 import { analyzePassword, generatePassword } from "../lib/password";
+import { supabase } from "@/integrations/supabase/client";
+import { strengthCategory } from "../lib/stats.functions";
 
 export const Route = createFileRoute("/checker")({
   head: () => ({
@@ -39,6 +42,20 @@ function Checker() {
         try { localStorage.setItem(HISTORY_KEY, JSON.stringify(next)); } catch {}
         return next;
       });
+
+      // Record anonymous statistics — only length + strength category, never the password.
+      const category = strengthCategory(analysis.score);
+      supabase
+        .from("password_check_stats")
+        .insert({ password_length: pw.length, strength_category: category })
+        .then(({ error }) => {
+          if (error) {
+            console.error("Failed to save check statistics:", error.message);
+            toast.error("Couldn't save the anonymous check statistic", {
+              description: "Your password analysis still works — only the anonymous stat wasn't recorded.",
+            });
+          }
+        });
     }, 1200);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps

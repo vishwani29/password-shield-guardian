@@ -7,6 +7,7 @@ const links = [
   { to: "/checker", label: "Password Checker" },
   { to: "/generator", label: "Password Generator" },
   { to: "/security-tips", label: "Security Tips" },
+  { to: "/dashboard", label: "Dashboard" },
   { to: "/features", label: "Features" },
   { to: "/about", label: "About" },
   { to: "/faq", label: "FAQ" },
